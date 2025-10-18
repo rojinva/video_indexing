@@ -1,0 +1,159 @@
+{
+  "baseAnalyzerId": "prebuilt-documentAnalyzer",
+  "mode": "pro",
+  "processingLocation": "global",
+  "fieldSchema": {
+    "name": "ElectricalFerruleExtraction",
+    "description": "Extract ALL electrical ferrule information holistically from specification documents, technical drawings, and data sheets. Extract ALL electrical ferrule entries, notes, highlights, and document-level information. If the document contains categories, series, or parts, extract them; otherwise, leave the corresponding arrays empty. If a highlight is present for a specific series or part, extract all relevant attributes for that highlighted series/part and include them in the 'highlightedSeries' field. The extracted JSON must be highly accurate, as it will be used for automated migration. Do not force-fit series or categories if not present. All fields must be present in the output, even if empty or null.",
+    "fields": {
+      "documentInfo": {
+        "type": "object",
+        "method": "extract",
+        "description": "General document information if available.",
+        "properties": {
+          "documentTitle": { "type": "string", "method": "extract", "description": "Title of the document or drawing.", "default": "" },
+          "documentNumber": { "type": "string", "method": "extract", "description": "Document or drawing number if specified.", "default": "" },
+          "revision": { "type": "string", "method": "extract", "description": "Document revision number or letter.", "default": "" },
+          "date": { "type": "string", "method": "extract", "description": "Document date if specified.", "default": "" }
+        }
+      },
+      "categories": {
+        "type": "array",
+        "method": "extract",
+        "description": "Extract all categories found in the document. Each category may represent a product family, type, or grouping as presented in the document. If no categories are present, leave this array empty.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "categoryName": { "type": "string", "method": "extract", "description": "Name of the category.", "default": "" },
+            "categoryDescription": { "type": "string", "method": "extract", "description": "Description or notes for the category, if present.", "default": "" },
+            "series": {
+              "type": "array",
+              "method": "extract",
+              "description": "Extract all series under this category. If no series are present, leave this array empty.",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "seriesName": { "type": "string", "method": "extract", "description": "Name of the series.", "default": "" },
+                  "seriesDescription": { "type": "string", "method": "extract", "description": "Description or notes for the series, if present.", "default": "" },
+                  "attributes": {
+                    "type": "object",
+                    "method": "extract",
+                    "description": "All attributes that apply to this series as a whole (e.g., insulation type, color, etc.).",
+                    "additionalProperties": true
+                  },
+                  "parts": {
+                    "type": "array",
+                    "method": "extract",
+                    "description": "All parts/items in this series. If no parts are present, leave this array empty.",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "partNumber": { "type": "string", "method": "extract", "description": "Internal part number or designation for the part.", "default": "" },
+                        "description": { "type": "string", "method": "extract", "description": "Description or title of the part.", "default": "" },
+                        "manufacturerName": { "type": "string", "method": "extract", "description": "Name of the manufacturer or supplier.", "default": "" },
+                        "manufacturerPartNumber": { "type": "string", "method": "extract", "description": "Manufacturer's specific part number.", "default": "" },
+                        "ferruleSizeAWG": { "type": "string", "method": "extract", "description": "Wire gauge size specification in American Wire Gauge (AWG).", "default": "" },
+                        "sizeSqmm": { "type": "string", "method": "extract", "description": "Cross-sectional area specification in square millimeters (mm²).", "default": "" },
+                        "collarColor": { "type": "string", "method": "extract", "description": "Color specification of the ferrule collar or insulation.", "default": "" },
+                        "material": { "type": "string", "method": "extract", "description": "Material specification for the ferrule.", "default": "" },
+                        "pinLength": { "type": "string", "method": "extract", "description": "Length specification of the ferrule pin or barrel.", "default": "" },
+                        "insulationType": { "type": "string", "method": "extract", "description": "Type of insulation or ferrule construction.", "default": "" },
+                        "crimpTool": { "type": "string", "method": "extract", "description": "Recommended crimp tool or die specification.", "default": "" },
+                        "voltageRating": { "type": "string", "method": "extract", "description": "Maximum voltage rating for the ferrule.", "default": "" },
+                        "currentRating": { "type": "string", "method": "extract", "description": "Maximum current rating for the ferrule.", "default": "" },
+                        "temperatureRange": { "type": "string", "method": "extract", "description": "Operating temperature range for the ferrule.", "default": "" },
+                        "standardsCompliance": { "type": "string", "method": "extract", "description": "Industry standards or certifications.", "default": "" },
+                        "quantity": { "type": "string", "method": "extract", "description": "Number of ferrules required or specified.", "default": "" },
+                        "wireStripLength": { "type": "string", "method": "extract", "description": "Recommended wire strip length for installation.", "default": "" },
+                        "application": { "type": "string", "method": "extract", "description": "Intended application or use of the ferrule.", "default": "" },
+                        "citationInfo": {
+                          "type": "object",
+                          "method": "extract",
+                          "description": "Detailed citation information showing which page each attribute was found on.",
+                          "properties": {
+                            "partNumberPage": { "type": "string", "method": "extract", "description": "Page number where the part number was found.", "default": "" },
+                            "descriptionPage": { "type": "string", "method": "extract", "description": "Page number where the description was found.", "default": "" },
+                            "manufacturerNamePage": { "type": "string", "method": "extract", "description": "Page number where the manufacturer name was found.", "default": "" },
+                            "manufacturerPartNumberPage": { "type": "string", "method": "extract", "description": "Page number where the manufacturer part number was found.", "default": "" },
+                            "ferruleSizeAWGPage": { "type": "string", "method": "extract", "description": "Page number where the AWG size was found.", "default": "" },
+                            "sizeSqmmPage": { "type": "string", "method": "extract", "description": "Page number where the square millimeter size was found.", "default": "" },
+                            "collarColorPage": { "type": "string", "method": "extract", "description": "Page number where the collar color was found.", "default": "" },
+                            "materialPage": { "type": "string", "method": "extract", "description": "Page number where the material specification was found.", "default": "" },
+                            "pinLengthPage": { "type": "string", "method": "extract", "description": "Page number where the pin length was found.", "default": "" },
+                            "insulationTypePage": { "type": "string", "method": "extract", "description": "Page number where the insulation type was found.", "default": "" },
+                            "crimpToolPage": { "type": "string", "method": "extract", "description": "Page number where the crimp tool information was found.", "default": "" },
+                            "voltageRatingPage": { "type": "string", "method": "extract", "description": "Page number where the voltage rating was found.", "default": "" },
+                            "currentRatingPage": { "type": "string", "method": "extract", "description": "Page number where the current rating was found.", "default": "" },
+                            "temperatureRangePage": { "type": "string", "method": "extract", "description": "Page number where the temperature range was found.", "default": "" },
+                            "standardsCompliancePage": { "type": "string", "method": "extract", "description": "Page number where the standards compliance was found.", "default": "" },
+                            "quantityPage": { "type": "string", "method": "extract", "description": "Page number where the quantity was found.", "default": "" },
+                            "wireStripLengthPage": { "type": "string", "method": "extract", "description": "Page number where the wire strip length was found.", "default": "" },
+                            "applicationPage": { "type": "string", "method": "extract", "description": "Page number where the application information was found.", "default": "" }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "highlightedSeries": {
+        "type": "object",
+        "method": "extract",
+        "description": "If a highlight is present for a specific series or part, extract all relevant attributes for that highlighted series/part and include them here. If no highlight is present, this object should be empty.",
+        "properties": {
+          "seriesName": { "type": "string", "default": "" },
+          "seriesDescription": { "type": "string", "default": "" },
+          "attributes": { "type": "object", "additionalProperties": true },
+          "parts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "partNumber": { "type": "string", "default": "" },
+                "description": { "type": "string", "default": "" },
+                "manufacturerName": { "type": "string", "default": "" },
+                "manufacturerPartNumber": { "type": "string", "default": "" },
+                "ferruleSizeAWG": { "type": "string", "default": "" },
+                "sizeSqmm": { "type": "string", "default": "" },
+                "collarColor": { "type": "string", "default": "" },
+                "material": { "type": "string", "default": "" },
+                "pinLength": { "type": "string", "default": "" },
+                "insulationType": { "type": "string", "default": "" },
+                "crimpTool": { "type": "string", "default": "" },
+                "voltageRating": { "type": "string", "default": "" },
+                "currentRating": { "type": "string", "default": "" },
+                "temperatureRange": { "type": "string", "default": "" },
+                "standardsCompliance": { "type": "string", "default": "" },
+                "quantity": { "type": "string", "default": "" },
+                "wireStripLength": { "type": "string", "default": "" },
+                "application": { "type": "string", "default": "" }
+              }
+            }
+          }
+        }
+      },
+      "highlights": {
+        "type": "array",
+        "method": "extract",
+        "description": "Any highlighted or important sections, callouts, or notes found in the document. If a highlight references a specific series or part, ensure all relevant attributes are extracted for that series/part and included in 'highlightedSeries'.",
+        "items": { "type": "string", "default": "" }
+      },
+      "notes": {
+        "type": "array",
+        "method": "extract",
+        "description": "Any additional notes, specifications, or requirements found in the document related to electrical ferrules.",
+        "items": { "type": "string", "default": "" }
+      },
+      "documentSummary": {
+        "type": "string",
+        "method": "extract",
+        "description": "A highly detailed summary of the entire document, explicitly listing all ferrule types covered and providing a high-level overview of what the document describes. The summary should mention any special instructions, precautions, or care that must be taken throughout the process, referencing any global warnings, safety notes, or critical steps that apply to the document as a whole.",
+        "default": ""
+      }
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "description": "Extract all work instruction, BOM, and summary data from each page of a manufacturing document for migration. Each entry in the array represents a single work instruction or BOM row, with all relevant fields at the top level. No nested arrays or objects.",
+  "baseAnalyzerId": "prebuilt-documentAnalyzer",
+  "fieldSchema": {
+  "config": {
+    "returnDetails": true,
+    "enableFormula": false,
+    "disableContentFiltering": false,
+    "estimateFieldSourceAndConfidence": true,
+    "tableFormat": "html"
+  },
+    "fields": {
+      "extractedRows": {
+        "type": "array",
+        "method": "extract",
+        "description": "Each entry contains all extracted data for a single work instruction or BOM row from a page. No nested arrays or objects.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "pageNumber": {
+              "type": "number",
+              "method": "extract",
+              "description": "The page number this data was extracted from."
+            },
+            "fileName": {
+              "type": "string",
+              "method": "extract",
+              "description": "The name of the file being processed."
+            },
+            "isWorkInstruction": {
+              "type": "boolean",
+              "method": "extract",
+              "description": "True if this row is a work instruction."
+            },
+            "sequenceNumber": {
+              "type": "string",
+              "method": "extract",
+              "description": "The sequence number of the work instruction, if present."
+            },
+            "instructions": {
+              "type": "string",
+              "method": "extract",
+              "description": "The main assembly or work instructions for this sequence, if present."
+            },
+            "itemNumber": {
+              "type": "string",
+              "method": "extract",
+              "description": "The item number from the BOM table, if present."
+            },
+            "partNumber": {
+              "type": "string",
+              "method": "extract",
+              "description": "The part number from the BOM table, if present."
+            },
+            "bomDescription": {
+              "type": "string",
+              "method": "extract",
+              "description": "Description of the part or item from the BOM, if present."
+            },
+            "quantity": {
+              "type": "number",
+              "method": "extract",
+              "description": "Quantity required for this item, if present."
+            },
+            "summary": {
+              "type": "string",
+              "method": "extract",
+              "description": "A detailed summary of the content of this page, if present."
+            }
+          }
+        }
+      },
+      "documentSummary": {
+        "type": "string",
+        "method": "generate",
+        "description": "A highly detailed summary of the entire document, listing all sequence numbers and providing a high-level overview."
+      }
+    }
+  }
+}

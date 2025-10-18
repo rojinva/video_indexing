@@ -1,0 +1,8 @@
+{
+  "baseAnalyzerId": "prebuilt-videoAnalyzer",
+  "description": "Sample Plasma Video analyzer",
+  "config": {
+    "returnDetails": true,
+    "segmentationMode": "auto"
+  }
+}

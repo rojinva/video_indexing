@@ -1,0 +1,95 @@
+{
+  "baseAnalyzerId": "prebuilt-documentAnalyzer",
+  "mode": "pro",
+  "processingLocation": "global",
+  "fieldSchema": {
+    "name": "WorkInstructionExtraction",
+    "description": "Extract work instructions, BOM, and summaries from manufacturing documents for migration to a downstream application. For every page, extract ALL work instructions present. Each work instruction must include: sequenceNumber, instructions, and bom (with itemNumber, partNumber, description, quantity for each BOM row, if present). If multiple work instructions or BOM tables are present on a single page, extract each as a separate entry in the workInstructions array. Do not force-fit BOM data if a BOM table is not present. The extracted JSON must be highly accurate, as it will be used for automated migration.",
+    "fields": {
+      "pages": {
+        "type": "array",
+        "method": "extract",
+        "items": {
+          "type": "object",
+          "properties": {
+            "pageNumber": {
+              "type": "number",
+              "method": "extract",
+              "description": "The page number of this page. This field must be present for every page. Example: 1, 2, 3."
+            },
+            "fileName": {
+              "type": "string",
+              "method": "extract",
+              "description": "The name of the file being processed. This field must be present for every page. Example: 'work_instructions_2025.pdf'."
+            },
+            "isWorkInstruction": {
+              "type": "boolean",
+              "method": "extract",
+              "description": "True if this page contains one or more work instructions. Example: true if the page has step-by-step assembly or manufacturing instructions, otherwise false."
+            },
+            "workInstructions": {
+              "type": "array",
+              "method": "extract",
+              "description": "Extract all work instructions present on this page. Each work instruction should be a separate object in this array. If multiple sequences/instructions/BOMs are present on a single page, extract each as a separate entry.",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "sequenceNumber": {
+                    "type": "string",
+                    "method": "extract",
+                    "description": "The sequence number of the work instruction. Example: 'Seq. 123', 'Sequence ABC'."
+                  },
+                  "instructions": {
+                    "type": "string",
+                    "method": "extract",
+                    "description": "The main assembly or work instructions for this sequence. Example: 'Attach bracket A to panel B using two M6 screws. Tighten to 5 Nm.'"
+                  },
+                  "bom": {
+                    "type": "array",
+                    "method": "extract",
+                    "description": "Extract all rows from the Bill of Materials (BOM) table for this work instruction, if present. Each row must include item number, part number, description, and quantity. If no BOM table is present for this instruction, leave this array empty and do not force-fit part numbers.",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "itemNumber": {
+                          "type": "string",
+                          "method": "extract",
+                          "description": "The item number from the BOM table. Example: '#1', '001', '# 001'."
+                        },
+                        "partNumber": {
+                          "type": "string",
+                          "method": "extract",
+                          "description": "The part number from the BOM table. Example: '714-20012-123', '551-12345-234'."
+                        },
+                        "description": {
+                          "type": "string",
+                          "method": "extract",
+                          "description": "Description of the part or item. Example: 'Steel bracket', 'Hex bolt M6x20'."
+                        },
+                        "quantity": {
+                          "type": "number",
+                          "method": "extract",
+                          "description": "Quantity required for this item. Example: 2, 10."
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "summary": {
+              "type": "string",
+              "method": "extract",
+                "description": "A highly detailed summary of the content of this page, capturing the essence of the assembly instructions, all sequence steps, and any visual markings or annotations present on images. This summary must explicitly reference specific parts and quantities as listed in the BOM table, if present, and describe how each instruction, sequence number, and BOM entry relates to the corresponding image or diagram. Include details such as which parts are assembled in each step, how they are identified in the image (e.g., callouts, labels, arrows), and any special notes or warnings indicated visually or textually. This field must be present for every page, even if empty. Example: 'This page details the assembly of the main frame using parts #1 (Steel bracket, 2x) and #2 (Hex bolt M6x20, 4x) as shown in the image with callouts A and B. Sequence 1 instructs attaching bracket A to panel B, with the BOM table specifying the exact part numbers and quantities. The image includes a red arrow highlighting the assembly location and a caution symbol indicating torque requirements.'"
+            }
+          }
+        }
+      },
+      "documentSummary": {
+        "type": "string",
+        "method": "extract",
+        "description": "A highly detailed summary of the entire document, explicitly listing all sequence numbers covered and providing a high-level overview of what each sequence describes. The summary should mention any special instructions, precautions, or care that must be taken throughout the process, referencing any global warnings, safety notes, or critical steps that apply to the document as a whole. Example: 'This document covers sequences 1 through 5, detailing the assembly of the main frame, installation of electrical components, and final inspection. Sequence 1 describes the initial frame assembly, while sequences 2-4 cover sub-assemblies and wiring. Special instructions include torque requirements for bolts in sequence 3 and a global safety warning regarding electrical hazards. Care must be taken to follow the specified order of operations and adhere to all highlighted safety notes.'"
+      }
+    }
+  }
+}

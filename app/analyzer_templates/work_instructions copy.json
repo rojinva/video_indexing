@@ -1,0 +1,85 @@
+{
+  "baseAnalyzerId": "prebuilt-documentAnalyzer",
+  "mode": "pro",
+  "processingLocation": "global",
+  "fieldSchema": {
+    "name": "WorkInstructionExtraction",
+    "description": "Extract work instructions, BOM, and summaries from manufacturing documents page by page. The requested fields should all be extracted from each page wherever available.",
+    "fields": {
+      "pages": {
+        "type": "array",
+        "method": "extract",
+        "items": {
+          "type": "object",
+          "properties": {
+            "pageNumber": {
+              "type": "number",
+              "method": "extract",
+              "description": "The page number of the current page in the document. Example: 1, 2, 3."
+            },
+            "fileName": {
+              "type": "string",
+              "method": "extract",
+              "description": "The name of the file being processed. Example: 'work_instructions_2025.pdf'."
+            },
+            "isWorkInstruction": {
+              "type": "boolean",
+              "method": "extract",
+              "description": "True if this page contains work instructions. Example: true if the page has step-by-step assembly or manufacturing instructions, otherwise false."
+            },
+            "sequenceNumber": {
+              "type": "string",
+              "method": "extract",
+              "description": "The sequence number of the work instruction on this page, if present. Example: 'Seq. 123', 'Sequence ABC'."
+            },
+            "instructions": {
+              "type": "string",
+              "method": "extract",
+              "description": "The main assembly or work instructions found on this page. Example: 'Attach bracket A to panel B using two M6 screws. Tighten to 5 Nm.'"
+            },
+            "bom": {
+              "type": "array",
+              "method": "extract",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "itemNumber": {
+                    "type": "string",
+                    "method": "extract",
+                    "description": "The item number from the BOM table. Example: '#1', '001', '# 001'."
+                  },
+                  "partNumber": {
+                    "type": "string",
+                    "method": "extract",
+                    "description": "The part number from the BOM table. Example: '714-20012-123', '551-12345-234'."
+                  },
+                  "description": {
+                    "type": "string",
+                    "method": "extract",
+                    "description": "Description of the part or item. Example: 'Steel bracket', 'Hex bolt M6x20'."
+                  },
+                  "quantity": {
+                    "type": "number",
+                    "method": "extract",
+                    "description": "Quantity required for this item. Example: 2, 10."
+                  }
+                }
+              },
+              "description": "Extract all rows from the Bill of Materials (BOM) table if present. Each row should include item number, part number, description, and quantity. Example: [{\"itemNumber\": \"1\", \"partNumber\": \"PN-12345\", \"description\": \"Steel bracket\", \"quantity\": 2}]"
+            },
+            "summary": {
+              "type": "string",
+              "method": "extract",
+              "description": "A concise summary of the content of this page, focusing on the main instructions, parts, and any special notes. Example: 'This page describes the assembly of the main frame and lists all required fasteners.'"
+            }
+          }
+        }
+      },
+      "documentSummary": {
+        "type": "string",
+        "method": "extract",
+        "description": "Summary of the entire document."
+      }
+    }
+  }
+}

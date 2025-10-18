@@ -1,0 +1,160 @@
+{
+  "baseAnalyzerId": "prebuilt-documentAnalyzer",
+  "description": "Extract all resistor data from specification documents, technical drawings, and data sheets. Each entry in the array represents a single resistor, with all relevant fields. If a value is not found, set it to a default value (e.g., empty string for text, false for booleans, 0 for numbers).",
+  "config": {
+    "returnDetails": true,
+    "enableFormula": false,
+    "disableContentFiltering": false,
+    "estimateFieldSourceAndConfidence": true,
+    "tableFormat": "html"
+  },
+  "fieldSchema": {
+    "name": "ResistorExtraction",
+    "description": "Extract detailed resistor information from all pages, including part numbers, values, tolerances, and any highlighted or special notes. If a field is not present, set a default value.",
+    "fields": {
+      "resistorRows": {
+        "type": "array",
+        "method": "extract",
+        "description": "Each entry contains all extracted data for a single resistor from a page. No nested arrays or objects. If a value is missing, set a default value (e.g., '' for strings, false for booleans, 0 for numbers).",
+        "items": {
+          "type": "object",
+          "properties": {
+            "pageNumber": {
+              "type": "number",
+              "method": "extract",
+              "description": "Page number where the resistor was found. Example: 1. Default: 0."
+            },
+            "fileName": {
+              "type": "string",
+              "method": "extract",
+              "description": "Name of the PDF file being processed. Example: '615-068558-XXX_E.PDF'. Default: ''.",
+              "examples": [
+                "615-068558-XXX_E.PDF",
+                "Resistor_Data_Sheet.pdf"
+              ]
+            },
+            "isResistorPage": {
+              "type": "boolean",
+              "method": "extract",
+              "description": "True if the page contains resistor data. Example: true. Default: false."
+            },
+            "isHighlightedPart": {
+              "type": "boolean",
+              "method": "extract",
+              "description": "True if the resistor is visually highlighted or called out in the document (e.g., yellow highlight, bold, or annotation). Example: true. Default: false."
+            },
+            "specSheetType": { "type": "string", "method": "extract", "description": "Type of specification sheet (e.g., 'General Purpose', 'Precision', 'Power'). Example: 'General Purpose'. Default: ''." },
+            "manufacturerPartNumber": { "type": "string", "method": "extract", "description": "Manufacturer's part number for the resistor. Example: 'RC0603FR-0710KL'. Default: ''." },
+            "antiSulfurated": { "type": "string", "method": "extract", "description": "Indicates if the resistor is anti-sulfurated. Example: 'Yes', 'No'. Default: ''." },
+            "antiSurge": { "type": "string", "method": "extract", "description": "Indicates if the resistor is anti-surge. Example: 'Yes', 'No'. Default: ''." },
+            "applications": { "type": "string", "method": "extract", "description": "Typical applications for the resistor (e.g., 'Automotive, Industrial, Consumer Electronics'). Default: ''." },
+            "caseSizePerElement": { "type": "string", "method": "extract", "description": "Standard case size (e.g., '0603', '0805'). Example: '0603'. Default: ''." },
+            "caseStyle": { "type": "string", "method": "extract", "description": "Physical style of the resistor case (e.g., 'Molded', 'Chip', 'Axial'). Example: 'Chip'. Default: ''." },
+            "circuitDesignator": { "type": "string", "method": "extract", "description": "Reference designator in the circuit (e.g., 'R1', 'R15'). Example: 'R1'. Default: ''." },
+            "circuitType": { "type": "string", "method": "extract", "description": "Type of circuit (e.g., 'Thick Film', 'Wirewound'). Example: 'Thick Film'. Default: ''." },
+            "currentSensing": { "type": "string", "method": "extract", "description": "Indicates if the resistor is for current sensing. Example: 'Yes', 'No'. Default: ''." },
+            "depth": { "type": "string", "method": "extract", "description": "Depth of the resistor body (e.g., '2.5 mm'). Default: ''." },
+            "depthTolerance": { "type": "string", "method": "extract", "description": "Tolerance for depth (e.g., '±0.1 mm'). Default: ''." },
+            "diameterTolerance": { "type": "string", "method": "extract", "description": "Tolerance for diameter (e.g., '±0.05 mm'). Default: ''." },
+            "dimensions": { "type": "string", "method": "extract", "description": "Overall dimensions (e.g., '6.5 mm x 2.5 mm'). Default: ''." },
+            "failSafeFusibleResistor": { "type": "string", "method": "extract", "description": "Indicates if the resistor is fail-safe/fusible. Example: 'Yes', 'No'. Default: ''." },
+            "failureRate": { "type": "string", "method": "extract", "description": "Failure rate (e.g., '1%', '0.1%'). Default: ''." },
+            "features": { "type": "string", "method": "extract", "description": "Special features or notes (e.g., 'Moisture resistant, High stability'). Default: ''." },
+            "filterType": { "type": "string", "method": "extract", "description": "Type of filter if applicable (e.g., 'Low Pass', 'High Pass'). Default: ''." },
+            "flameProofSupport": { "type": "string", "method": "extract", "description": "Indicates if the resistor is flame-proof. Example: 'Yes', 'No'. Default: ''." },
+            "grade": { "type": "string", "method": "extract", "description": "Grade or quality level (e.g., 'A', 'Commercial'). Default: ''." },
+            "height": { "type": "string", "method": "extract", "description": "Height of the resistor (e.g., '2.5 mm'). Default: ''." },
+            "heightSeatedMax": { "type": "string", "method": "extract", "description": "Maximum seated height (e.g., '1.2 mm'). Default: ''." },
+            "heightTolerance": { "type": "string", "method": "extract", "description": "Tolerance for height (e.g., '±0.1 mm'). Default: ''." },
+            "highPowerRating": { "type": "string", "method": "extract", "description": "Indicates if the resistor has a high power rating. Example: 'Yes', 'No'. Default: ''." },
+            "leadDiameter": { "type": "string", "method": "extract", "description": "Diameter of the leads (e.g., '0.6 mm'). Default: ''." },
+            "leadDiameterTolerance": { "type": "string", "method": "extract", "description": "Tolerance for lead diameter (e.g., '±0.05 mm'). Default: ''." },
+            "leadLength": { "type": "string", "method": "extract", "description": "Length of the leads (e.g., '10 mm'). Default: ''." },
+            "leadLengthTolerance": { "type": "string", "method": "extract", "description": "Tolerance for lead length (e.g., '±0.1 mm'). Default: ''." },
+            "length": { "type": "string", "method": "extract", "description": "Length of the resistor (e.g., '6 mm'). Default: ''." },
+            "lengthTolerance": { "type": "string", "method": "extract", "description": "Tolerance for length (e.g., '±0.1 mm'). Default: ''." },
+            "lengthWithWeld": { "type": "string", "method": "extract", "description": "Length including weld (e.g., '6.5 mm'). Default: ''." },
+            "maximumLeadDiameter": { "type": "string", "method": "extract", "description": "Maximum lead diameter (e.g., '0.8 mm'). Default: ''." },
+            "maximumLeadLength": { "type": "string", "method": "extract", "description": "Maximum lead length (e.g., '12 mm'). Default: ''." },
+            "maximumOperatingTemperature": { "type": "string", "method": "extract", "description": "Maximum operating temperature (e.g., '155°C'). Default: ''." },
+            "maximumProductDepth": { "type": "string", "method": "extract", "description": "Maximum depth of the product (e.g., '3 mm'). Default: ''." },
+            "maximumProductHeight": { "type": "string", "method": "extract", "description": "Maximum height of the product (e.g., '2 mm'). Default: ''." },
+            "maximumProductLength": { "type": "string", "method": "extract", "description": "Maximum length of the product (e.g., '7 mm'). Default: ''." },
+            "maximumStorageTemperature": { "type": "string", "method": "extract", "description": "Maximum storage temperature (e.g., '85°C'). Default: ''." },
+            "maximumTerminalWidth": { "type": "string", "method": "extract", "description": "Maximum width of the terminal (e.g., '1 mm'). Default: ''." },
+            "maximumVoltageRating": { "type": "string", "method": "extract", "description": "Maximum voltage rating (e.g., '50V'). Default: ''." },
+            "militaryStandard": { "type": "string", "method": "extract", "description": "Military standard compliance (e.g., 'MIL-PRF-55182'). Default: ''." },
+            "minimumOperatingTemperature": { "type": "string", "method": "extract", "description": "Minimum operating temperature (e.g., '-55°C'). Default: ''." },
+            "minimumStorageTemperature": { "type": "string", "method": "extract", "description": "Minimum storage temperature (e.g., '-40°C'). Default: ''." },
+            "mountType": { "type": "string", "method": "extract", "description": "Type of mount (e.g., 'Surface Mount', 'Through Hole'). Example: 'Surface Mount'. Default: ''." },
+            "mountingPackage": { "type": "string", "method": "extract", "description": "Package type for mounting (e.g., 'DPAK', 'SOT-23'). Example: 'DPAK'. Default: ''." },
+            "negativeResistanceTolerance": { "type": "string", "method": "extract", "description": "Negative resistance tolerance (e.g., '±0.5%'). Default: ''." },
+            "numberOfPins": { "type": "string", "method": "extract", "description": "Number of pins on the resistor. Example: 2. Default: 0." },
+            "numberOfResistors": { "type": "string", "method": "extract", "description": "Number of resistors in the package or array. Example: 4. Default: 0." },
+            "numberOfTerminals": { "type": "string", "method": "extract", "description": "Number of terminals on the resistor. Example: 2. Default: 0." },
+            "numberOfTerminations": { "type": "string", "method": "extract", "description": "Number of terminations for the resistor. Example: 2. Default: 0." },
+            "operatingTemperatureRange": { "type": "string", "method": "extract", "description": "Operating temperature range (e.g., '-55°C to 155°C'). Default: ''." },
+            "packageShape": { "type": "string", "method": "extract", "description": "Shape of the package (e.g., 'Rectangular', 'Cylindrical'). Example: 'Rectangular'. Default: ''." },
+            "packageType": { "type": "string", "method": "extract", "description": "Type of package (e.g., 'DIP', 'SMD'). Example: 'DIP'. Default: ''." },
+            "polarity": { "type": "string", "method": "extract", "description": "Polarity indication (e.g., 'Positive', 'Negative'). Example: 'Positive'. Default: ''." },
+            "positiveResistanceTolerance": { "type": "string", "method": "extract", "description": "Positive resistance tolerance (e.g., '±1%'). Default: ''." },
+            "powerPerElement": { "type": "string", "method": "extract", "description": "Power rating per element (e.g., '0.1W'). Default: ''." },
+            "powerRating": { "type": "string", "method": "extract", "description": "Overall power rating of the resistor (e.g., '1/4W'). Default: ''." },
+            "powerRatingPerResistor": { "type": "string", "method": "extract", "description": "Power rating allocated per resistor in a network or array (e.g., '0.025W'). Default: ''." },
+            "primaryPnNumber": { "type": "string", "method": "extract", "description": "Primary part number for the resistor. Example: 'PCA0603FR-0710KL'. Default: ''." },
+            "pulseWithstand": { "type": "string", "method": "extract", "description": "Pulse withstand capability (e.g., '250V'). Default: ''." },
+            "qualification": { "type": "string", "method": "extract", "description": "Qualification level or tests passed (e.g., 'AEC-Q200'). Default: ''." },
+            "quantityOfResistor1": { "type": "string", "method": "extract", "description": "Quantity of the first resistor value in a series or parallel configuration. Example: 10. Default: 0." },
+            "quantityOfResistor2": { "type": "string", "method": "extract", "description": "Quantity of the second resistor value in a series or parallel configuration. Example: 5. Default: 0." },
+            "quantityOfResistor3": { "type": "string", "method": "extract", "description": "Quantity of the third resistor value in a series or parallel configuration. Example: 2. Default: 0." },
+            "quantityOfResistor4": { "type": "string", "method": "extract", "description": "Quantity of the fourth resistor value in a series or parallel configuration. Example: 1. Default: 0." },
+            "quantityOfResistor5": { "type": "string", "method": "extract", "description": "Quantity of the fifth resistor value in a series or parallel configuration. Example: 0. Default: 0." },
+            "ratedCurrent": { "type": "string", "method": "extract", "description": "Rated current for the resistor (e.g., '0.02A'). Default: ''." },
+            "resistanceValue": { "type": "string", "method": "extract", "description": "Nominal resistance value (e.g., '10k'). Default: ''." },
+            "resistanceValue1": { "type": "string", "method": "extract", "description": "Resistance value for the first resistor in a multi-resistor package. Example: '10k'. Default: ''." },
+            "resistanceValue2": { "type": "string", "method": "extract", "description": "Resistance value for the second resistor in a multi-resistor package. Example: '20k'. Default: ''." },
+            "resistanceValue3": { "type": "string", "method": "extract", "description": "Resistance value for the third resistor in a multi-resistor package. Example: '30k'. Default: ''." },
+            "resistanceValue4": { "type": "string", "method": "extract", "description": "Resistance value for the fourth resistor in a multi-resistor package. Example: '40k'. Default: ''." },
+            "resistanceValue5": { "type": "string", "method": "extract", "description": "Resistance value for the fifth resistor in a multi-resistor package. Example: '50k'. Default: ''." },
+            "resistanceValueXNumberOfResistors": { "type": "string", "method": "extract", "description": "Resistance value multiplied by the number of resistors in the package (e.g., '10k x 4'). Default: ''." },
+            "resistiveElementMaterial": { "type": "string", "method": "extract", "description": "Material of the resistive element (e.g., 'Carbon Film', 'Metal Film'). Example: 'Metal Film'. Default: ''." },
+            "resistorComposition": { "type": "string", "method": "extract", "description": "Composition of the resistor (e.g., 'Thin Film', 'Thick Film'). Example: 'Thin Film'. Default: ''." },
+            "resistorMatchingRatio": { "type": "string", "method": "extract", "description": "Matching ratio for resistors in a network (e.g., '1:1', '1:10'). Example: '1:10'. Default: ''." },
+            "resistorRatioDrift": { "type": "string", "method": "extract", "description": "Drift of the resistor ratio over time or temperature (e.g., '±100ppm/°C'). Default: ''." },
+            "seal": { "type": "string", "method": "extract", "description": "Sealing type or indication (e.g., 'Epoxy', 'Silicone'). Example: 'Epoxy'. Default: ''." },
+            "seatedPlaneHeight": { "type": "string", "method": "extract", "description": "Height of the seated plane (e.g., '1 mm'). Default: ''." },
+            "seriesNumber": { "type": "string", "method": "extract", "description": "Series number for the resistor. Example: '1234'. Default: ''." },
+            "technology": { "type": "string", "method": "extract", "description": "Technology used in the resistor (e.g., 'Thin Film', 'Thick Film'). Example: 'Thin Film'. Default: ''." },
+            "temperatureRangeAtDeratedPower": { "type": "string", "method": "extract", "description": "Temperature range at which the power rating is derated (e.g., '25°C to 70°C'). Default: ''." },
+            "temperatureCoefficient": { "type": "string", "method": "extract", "description": "Coefficient of resistance change with temperature (e.g., '100ppm/°C'). Default: ''." },
+            "terminalPitch": { "type": "string", "method": "extract", "description": "Pitch or spacing between terminals (e.g., '2.54 mm'). Default: ''." },
+            "terminationForming": { "type": "string", "method": "extract", "description": "Forming type for terminations (e.g., 'Straight', 'Bent'). Example: 'Straight'. Default: ''." },
+            "terminationStyle": { "type": "string", "method": "extract", "description": "Style of termination (e.g., 'Axial', 'Radial'). Example: 'Axial'. Default: ''." },
+            "tolerance": { "type": "string", "method": "extract", "description": "Tolerance of the resistor (e.g., '±5%'). Default: ''." },
+            "tradename": { "type": "string", "method": "extract", "description": "Trade name or brand of the resistor. Example: 'Vishay'. Default: ''." },
+            "type": { "type": "string", "method": "extract", "description": "Type of resistor (e.g., 'Fixed', 'Variable'). Example: 'Fixed'. Default: ''." },
+            "weight": { "type": "string", "method": "extract", "description": "Weight of the resistor (e.g., '0.1 g'). Default: ''." },
+            "summary": {
+              "type": "string",
+              "method": "extract",
+              "description": "Summary of the resistor's key attributes and any special notes or highlights from the page. Example: 'Resistor RC0603FR-0710KL, 10 kΩ, ±1%, 1/10W, highlighted for use in automotive circuits.' Default: ''.",
+              "examples": [
+                "Resistor RC0603FR-0710KL, 10 kΩ, ±1%, 1/10W, highlighted for use in automotive circuits.",
+                "Precision resistor, 100 Ω, ±0.1%, 0.05W, for sensor applications."
+              ]
+            }
+          }
+        }
+      },
+      "documentSummary": {
+        "type": "string",
+        "method": "generate",
+        "description": "A highly detailed summary of the entire document, listing all resistor types, part numbers, and any special instructions or warnings. Default: ''.",
+        "examples": [
+          "Document covers the following resistors: RC0603FR-0710KL, RC0805JR-0710KL. Special notes: High precision required for automotive applications.",
+          "Summary: Contains general-purpose resistors for consumer electronics, part numbers: 615-068558-XXX, 615-068559-XXX."
+        ]
+      }
+    }
+  }
+}

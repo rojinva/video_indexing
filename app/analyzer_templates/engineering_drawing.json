@@ -1,0 +1,315 @@
+{
+  "baseAnalyzerId": "prebuilt-documentAnalyzer",
+  "mode": "pro",
+  "processingLocation": "dataZone",
+  "fieldSchema": {
+    "name": "EngineeringDrawingExtraction",
+    "description": "Extract all relevant details from engineering part drawings for migration to a downstream application. For every sheet, extract ALL available details. If a series part tabulation is present, extract all rows in 'tabulationDetails'. If material in the title box is a number, cross-reference with the Notes/Instructions section. The extracted JSON must be highly accurate, as it will be used for automated migration.",
+    "fields": {
+      "sheets": {
+        "type": "array",
+        "method": "extract",
+        "items": {
+          "type": "object",
+          "properties": {
+            "sheetNumber": {
+              "type": "number",
+              "method": "extract",
+              "description": "The sheet number of this drawing. This field must be present for every sheet. Example: 1, 2, 3."
+            },
+            "fileName": {
+              "type": "string",
+              "method": "extract",
+              "description": "The name of the file being processed. This field must be present for every sheet. Example: 'drawing_2025.pdf'."
+            },
+            "drawingNumber": {
+              "type": "string",
+              "method": "extract",
+              "description": "Unique drawing number or code. Example: 'DWG-12345'."
+            },
+            "partNumber": {
+              "type": "string",
+              "method": "extract",
+              "description": "Part number as specified in the drawing. Example: 'PN-98765'."
+            },
+            "titleBox": {
+              "type": "object",
+              "method": "extract",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "method": "extract",
+                  "description": "Title of the drawing. Example: 'Main Frame Assembly'."
+                },
+                "revision": {
+                  "type": "string",
+                  "method": "extract",
+                  "description": "Revision number or code. Example: 'A', 'B', 'Rev 2'."
+                },
+                "createdOn": {
+                  "type": "string",
+                  "method": "extract",
+                  "description": "Date the drawing was created. Example: '2025-07-22'."
+                },
+                "drawnBy": {
+                  "type": "string",
+                  "method": "extract",
+                  "description": "Name or initials of the person who created the drawing. Example: 'J. Smith'."
+                },
+                "approvedBy": {
+                  "type": "string",
+                  "method": "extract",
+                  "description": "Name or initials of the person who approved the drawing. Example: 'A. Lee'."
+                },
+                "approvedOn": {
+                  "type": "string",
+                  "method": "extract",
+                  "description": "Date the drawing was approved. Example: '2025-07-23'."
+                },
+                "material": {
+                  "type": "string",
+                  "method": "extract",
+                  "description": "Material information as written in the title box. If a number is present (e.g., '2'), it refers to the corresponding point in the Notes/Instructions section. Example: '2' (see Notes point 2), 'Steel', 'Aluminum'."
+                },
+                "acronyms": {
+                  "type": "string",
+                  "method": "extract",
+                  "description": "Materials or Vendors could have acronyms or abbreviations. Example: 'SS' for Stainless Steel, 'AL' for Aluminum, 'MFG' for Manufacturer. This field is optional and may not always be present. List out all acronyms used in the drawing."
+                },
+                "materialVendors": {
+                "type": "string",
+                "method": "extract",
+                "description": "There could be scenarios where the material is specified along with a vendor or manufacturer. If such information is present, extract it here. Example: 'Platic (BRADY), SST (SWAGELOK)'. If no vendor is specified, this field can be empty."
+                }
+              },
+              "description": "Title box information, typically found at the bottom right or top right of the drawing. Material may be a direct value or a reference number pointing to the Notes/Instructions section."
+            },
+            "shape": {
+              "type": "string",
+              "method": "extract",
+              "description": "General shape or geometry of the part as indicated in the drawing. If not explicitly stated, provide a generic description based on the drawing view. Example: 'Rectangular Plate', 'Cylindrical Shaft', 'Bracket', 'Not specified'."
+            },
+            "scale": {
+              "type": "string",
+              "method": "extract",
+              "description": "Scale of the drawing. Example: '1:2', 'Full Size'."
+            },
+            "size": {
+              "type": "string",
+              "method": "extract",
+              "description": "Size of the drawing."
+            },
+            "projectionType": {
+              "type": "string",
+              "method": "extract",
+              "description": "Projection method used (e.g., First Angle, Third Angle). Example: 'First Angle'."
+            },
+            "dimensions": {
+              "type": "array",
+              "method": "extract",
+              "description": "List of key dimensions specified in the drawing.",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "dimensionLabel": {
+                    "type": "string",
+                    "method": "extract",
+                    "description": "Label or reference for the dimension. Example: 'A', 'B', 'Ø25'."
+                  },
+                  "value": {
+                    "type": "string",
+                    "method": "extract",
+                    "description": "Dimension value with units. Example: '25 mm', '1.5 in'."
+                  },
+                  "tolerance": {
+                    "type": "string",
+                    "method": "extract",
+                    "description": "Tolerance for this dimension, if specified. Example: '+0.1/-0.2 mm'."
+                  }
+                }
+              }
+            },
+            "generalTolerances": {
+              "type": "string",
+              "method": "extract",
+              "description": "General tolerances applicable to the drawing. Example: '±0.1 mm unless otherwise specified'."
+            },
+            "materials": {
+              "type": "array",
+              "method": "extract",
+              "items": {
+                "type": "string",
+                "method": "extract"
+              },
+              "description": "List of materials specified in the drawing or referenced in the notes. Example: ['Steel', 'Aluminum Alloy 6061']."
+            },
+            "metals": {
+              "type": "array",
+              "method": "extract",
+              "items": {
+                "type": "string",
+                "method": "extract"
+              },
+              "description": "List of metals used in the drawing. Example: ['Stainless Steel', 'Brass']."
+            },
+            "surfaceFinish": {
+              "type": "string",
+              "method": "extract",
+              "description": "Surface finish requirements, if specified. Example: 'Ra 1.6 μm', 'Painted'."
+            },
+            "manufacturerPartNumber": {
+              "type": "string",
+              "method": "extract",
+              "description": "Manufacturer part number. Example: 'MFG-123456'."
+            },
+            "manufacturerName": {
+              "type": "string",
+              "method": "extract",
+              "description": "Manufacturer name. Example: 'Acme Corp.'."
+            },
+            "alternateManufacturerName": {
+              "type": "string",
+              "method": "extract",
+              "description": "Alternate manufacturer name if available. Example: 'Beta Industries'."
+            },
+            "notes": {
+              "type": "string",
+              "method": "extract",
+              "description": "General notes from the drawing. If material is referenced by a number in the title box, extract the corresponding note here. Example: '2. Material: Aluminum Alloy 6061'."
+            },
+            "instructions": {
+              "type": "string",
+              "method": "extract",
+              "description": "Assembly or special instructions. Example: 'Weld all around', 'Do not scale drawing'."
+            },
+            "bom": {
+              "type": "array",
+              "method": "extract",
+              "description": "Bill of Materials (BOM) table for this sheet, if present. Each row must capture all columns, including item number, part number, description, material, quantity, vendor/manufacturer, and any additional notes or columns present.",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "itemNumber": {
+                    "type": "string",
+                    "method": "extract",
+                    "description": "The item number from the BOM table. Example: '1', '2', '3'."
+                  },
+                  "partNumber": {
+                    "type": "string",
+                    "method": "extract",
+                    "description": "The part number from the BOM table. Example: 'THT-131-427-3', 'SS-PB6-TA6'."
+                  },
+                  "description": {
+                    "type": "string",
+                    "method": "extract",
+                    "description": "Description of the part or item. Example: 'LABEL', 'FTG,BARBED,3/8 HOSE'."
+                  },
+                  "material": {
+                    "type": "string",
+                    "method": "extract",
+                    "description": "Material specified for the item. Example: 'PLASTIC (BRADY)', 'SST (SWAGELOK)'."
+                  },
+                  "quantity": {
+                    "type": "number",
+                    "method": "extract",
+                    "description": "Quantity required for this item. Example: 1, 4."
+                  },
+                  "vendor": {
+                    "type": "string",
+                    "method": "extract",
+                    "description": "Vendor or manufacturer of the part, if specified. Example: 'BRADY', 'SWAGELOK'."
+                  },
+                  "color": {
+                    "type": "string",
+                    "method": "extract",
+                    "description": "Color information, if present in the BOM row or referenced in the description."
+                  },
+                  "remarks": {
+                    "type": "string",
+                    "method": "extract",
+                    "description": "Any additional notes or remarks for the BOM row, if present."
+                  },
+                  "allColumnsRaw": {
+                    "type": "string",
+                    "method": "extract",
+                    "description": "Raw text of the entire BOM row as seen in the table, to ensure no information is missed."
+                  }
+                }
+              }
+            },
+            "tabulationDetails": {
+              "type": "array",
+              "method": "extract",
+              "description": "If a series part tabulation (tabulated parts table) is present, extract all rows here. Each row should capture all columns present in the tabulation, such as part number, dimensions, material, remarks, etc.",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "partNumber": {
+                    "type": "string",
+                    "method": "extract",
+                    "description": "Part number in the tabulation row."
+                  },
+                  "length": {
+                    "type": "string",
+                    "method": "extract",
+                    "description": "Length or major dimension for this part, if such a column exists."
+                  },
+                  "material": {
+                    "type": "string",
+                    "method": "extract",
+                    "description": "Material specified for the part."
+                  },
+                  "remarks": {
+                    "type": "string",
+                    "method": "extract",
+                    "description": "Remarks or notes for the row, if present."
+                  }
+                }
+              }
+            },
+            "revisionHistory": {
+              "type": "array",
+              "method": "extract",
+              "description": "Revision history table for this drawing, if present.",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "revision": {
+                    "type": "string",
+                    "method": "extract",
+                    "description": "Revision code or number. Example: 'A', 'B', 'Rev 2'."
+                  },
+                  "date": {
+                    "type": "string",
+                    "method": "extract",
+                    "description": "Date of the revision. Example: '2025-07-22'."
+                  },
+                  "description": {
+                    "type": "string",
+                    "method": "extract",
+                    "description": "Description of the change. Example: 'Updated hole diameter'."
+                  },
+                  "approvedBy": {
+                    "type": "string",
+                    "method": "extract",
+                    "description": "Person who approved the revision. Example: 'A. Lee'."
+                  }
+                }
+              }
+            },
+            "summary": {
+              "type": "string",
+              "method": "extract",
+              "description": "A concise summary of the content of this sheet, focusing on the main part, features, and any special notes. This field must be present for every sheet, even if empty. Example: 'This sheet details the main frame with all mounting holes and specifies aluminum alloy as the material.'"
+            }
+          }
+        }
+      },
+      "drawingSummary": {
+        "type": "string",
+        "method": "extract",
+        "description": "A comprehensive summary of the entire engineering drawing, providing suppliers with a clear understanding of the part's purpose, key features, all critical measurements, required materials and metals, surface finishes, tolerances, notes, instructions, and any special requirements. This summary should enable suppliers to fully comprehend what is being specified, how the part should be manufactured or assembled, and any important considerations or standards that must be followed. Include references to all relevant details such as dimensions, BOM, tabulation details, revision history, and any specific instructions or notes that impact manufacturing or quality."
+      }
+    }
+  }
+}

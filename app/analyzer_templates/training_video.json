@@ -1,0 +1,205 @@
+{
+  "baseAnalyzerId": "prebuilt-videoAnalyzer",
+  "mode": "pro",
+  "processingLocation": "global",
+  "fieldSchema": {
+    "name": "TrainingVideoExtraction",
+    "description": "Extract structured and semantic information from training videos, including code walkthroughs, presentations, and business process explanations. The extracted data should support blog generation and downstream RAG (Retrieval-Augmented Generation) systems. Capture all relevant metadata, content, and semantic segments for search, summarization, and knowledge retrieval.",
+    "fields": {
+      "videoMetadata": {
+        "type": "object",
+        "method": "extract",
+        "properties": {
+          "fileName": {
+            "type": "string",
+            "method": "extract",
+            "description": "The name of the video file."
+          },
+          "duration": {
+            "type": "string",
+            "method": "extract",
+            "description": "Duration of the video (e.g., '01:23:45')."
+          },
+          "language": {
+            "type": "string",
+            "method": "extract",
+            "description": "Primary spoken language in the video."
+          },
+          "speakers": {
+            "type": "array",
+            "method": "extract",
+            "items": { "type": "string", "method": "extract" },
+            "description": "List of speakers or presenters in the video."
+          },
+          "recordedOn": {
+            "type": "string",
+            "method": "extract",
+            "description": "Date the video was recorded."
+          },
+          "tags": {
+            "type": "array",
+            "method": "extract",
+            "items": { "type": "string", "method": "extract" },
+            "description": "Tags or topics covered in the video."
+          },
+          "transcriptionQuality": {
+            "type": "string",
+            "method": "extract",
+            "description": "Quality of the transcription (e.g., 'auto', 'human-reviewed')."
+          }
+        },
+        "description": "Metadata about the video file."
+      },
+      "segments": {
+        "type": "array",
+        "method": "extract",
+        "description": "Logical chapters or semantic segments of the video (segments and chapters are equivalent), such as topics or sections. Each segment should capture the main content, summary, and any code or process details.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "segmentTitle": {
+              "type": "string",
+              "method": "extract",
+              "description": "Title or topic of the segment/chapter."
+            },
+            "startTime": {
+              "type": "string",
+              "method": "extract",
+              "description": "Start time of the segment (e.g., '00:10:15')."
+            },
+            "endTime": {
+              "type": "string",
+              "method": "extract",
+              "description": "End time of the segment (e.g., '00:15:30')."
+            },
+            "speaker": {
+              "type": "string",
+              "method": "extract",
+              "description": "Speaker or presenter for this segment."
+            },
+            "transcript": {
+              "type": "string",
+              "method": "extract",
+              "description": "Full transcript of the segment (video and audio)."
+            },
+            "audioTranscript": {
+              "type": "string",
+              "method": "extract",
+              "description": "Audio-only transcript for this segment, if available."
+            },
+            "summary": {
+              "type": "string",
+              "method": "generate",
+              "description": "Concise summary of the segment, suitable for blog or knowledge base."
+            },
+            "keyPoints": {
+              "type": "array",
+              "method": "generate",
+              "items": { "type": "string", "method": "generate" },
+              "description": "List of key points or takeaways from the segment."
+            },
+            "codeSnippets": {
+              "type": "array",
+              "method": "extract",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "language": {
+                    "type": "string",
+                    "method": "extract",
+                    "description": "Programming language of the code."
+                  },
+                  "code": {
+                    "type": "string",
+                    "method": "extract",
+                    "description": "Code snippet as presented in the video."
+                  },
+                  "explanation": {
+                    "type": "string",
+                    "method": "generate",
+                    "description": "Explanation or commentary about the code."
+                  }
+                }
+              },
+              "description": "Code snippets shown or discussed in the segment."
+            },
+            "visuals": {
+              "type": "array",
+              "method": "extract",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "method": "extract",
+                    "description": "Type of visual (e.g., 'slide', 'diagram', 'screenshot')."
+                  },
+                  "description": {
+                    "type": "string",
+                    "method": "extract",
+                    "description": "Description of the visual content."
+                  }
+                }
+              },
+              "description": "Visuals or slides referenced in the segment."
+            },
+            "businessProcess": {
+              "type": "string",
+              "method": "extract",
+              "description": "Business process or workflow explained in this segment, if applicable."
+            },
+            "faq": {
+              "type": "array",
+              "method": "generate",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "question": {
+                    "type": "string",
+                    "method": "generate",
+                    "description": "Frequently asked question derived from the segment."
+                  },
+                  "answer": {
+                    "type": "string",
+                    "method": "generate",
+                    "description": "Answer to the FAQ."
+                  }
+                }
+              },
+              "description": "FAQs generated from the segment for RAG and knowledge base."
+            }
+          }
+        }
+      },
+      "detailedNarrative": {
+        "type": "string",
+        "method": "generate",
+        "description": "A comprehensive, detailed narrative of the entire video, capturing the essence, flow, and key messages. Suitable for use as a summary or for knowledge transfer."
+      },
+      "blogPostStructure": {
+        "type": "object",
+        "method": "generate",
+        "properties": {
+          "suggestedTitle": {
+            "type": "string",
+            "method": "generate",
+            "description": "Suggested blog post title based on the video."
+          },
+          "keySections": {
+            "type": "array",
+            "method": "generate",
+            "items": { "type": "string", "method": "generate" },
+            "description": "List of key sections or headings to cover in the blog for completeness (e.g., Introduction, Main Concepts, Code Walkthrough, Business Impact, Q&A, Conclusion)."
+          },
+          "areasToCover": {
+            "type": "array",
+            "method": "generate",
+            "items": { "type": "string", "method": "generate" },
+            "description": "Important areas, topics, or questions that should be addressed in the blog to make it comprehensive."
+          }
+        },
+        "description": "Suggested structure and key areas for a complete blog post based on the video."
+      }
+    }
+  }
+}

@@ -1,0 +1,42 @@
+SCHEMA = {
+  "pages": {
+    "type": "array", "items": {
+      "type": "object", "properties": {
+        "pageNumber": {"type": "number"},
+        "isWorkInstruction": {
+          "type": "boolean",
+          "description": "Is this page a work instruction page? (It will have step labels or a heading 'Instructions')"
+        },
+        "sequenceNumber": {
+          "type": "string",
+          "description": "Label starting the page like 'Step 5' or 'Sequence No: 003', extract that number if present."
+        },
+        "instructions": {
+          "type": "string",
+          "description": "Assembly instructions text, usually in a bullet list under a heading 'Instructions' or 'Steps'."
+        },
+        "bom": {
+          "type": "array",
+          "description": "Structured table with item number, part number, description, and quantity columns from the Bill‑of‑Materials.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "itemNumber": {"type": "string"},
+              "partNumber": {"type": "string"},
+              "description": {"type": "string"},
+              "quantity": {"type": "number"}
+            }
+          }
+        },
+        "summary": {
+          "type": "string",
+          "description": "Write a concise summary of the content on this page in one or two sentences."
+        }
+      }
+    }
+  },
+  "documentSummary": {
+    "type": "string",
+    "description": "Summarize the intent and main content of the entire document."
+  }
+}

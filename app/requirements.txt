@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+pydantic
+pypdf
+azure-identity
+azure-core
+python-dotenv
+requests
+azure-storage-blob
+python-multipart
+opencensus-ext-azure

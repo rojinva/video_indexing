@@ -1,0 +1,435 @@
+{
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Name of the schema for extraction"
+    },
+    "description": {
+      "type": "string",
+      "description": "Detailed description of the schema and its purpose"
+    },
+    "fields": {
+      "type": "object",
+      "required": [
+        "pages",
+        "documentSummary"
+      ],
+      "properties": {
+        "pages": {
+          "type": "array",
+          "description": "List of pages in the document with extracted data",
+          "items": {
+            "type": "object",
+            "required": [
+              "pageNumber",
+              "fileName",
+              "isResistorPage",
+              "resistors",
+              "summary"
+            ],
+            "properties": {
+              "pageNumber": {
+                "type": "number",
+                "description": "The page number of this page"
+              },
+              "fileName": {
+                "type": "string",
+                "description": "The name of the file being processed"
+              },
+              "isResistorPage": {
+                "type": "boolean",
+                "description": "Indicates if the page contains resistor entries"
+              },
+              "resistors": {
+                "type": "array",
+                "description": "List of resistor entries on the page",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "isHighlightedPart": {
+                      "type": "boolean",
+                      "description": "True if this resistor is highlighted or emphasized in the document"
+                    },
+                    "specSheetType": {
+                      "type": "string",
+                      "description": "Specification sheet type"
+                    },
+                    "manufacturerPartNumber": {
+                      "type": "string",
+                      "description": "Manufacturer's specific part number"
+                    },
+                    "antiSulfurated": {
+                      "type": "string",
+                      "description": "Anti-Sulfurated property"
+                    },
+                    "antiSurge": {
+                      "type": "string",
+                      "description": "Anti-Surge property"
+                    },
+                    "applications": {
+                      "type": "string",
+                      "description": "Applications"
+                    },
+                    "caseSizePerElement": {
+                      "type": "string",
+                      "description": "Case Size per Element"
+                    },
+                    "caseStyle": {
+                      "type": "string",
+                      "description": "Case Style"
+                    },
+                    "circuitDesignator": {
+                      "type": "string",
+                      "description": "Circuit Designator"
+                    },
+                    "circuitType": {
+                      "type": "string",
+                      "description": "Circuit Type"
+                    },
+                    "currentSensing": {
+                      "type": "string",
+                      "description": "Current Sensing"
+                    },
+                    "depth": {
+                      "type": "string",
+                      "description": "Depth"
+                    },
+                    "depthTolerance": {
+                      "type": "string",
+                      "description": "Depth Tolerance"
+                    },
+                    "diameterTolerance": {
+                      "type": "string",
+                      "description": "Diameter Tolerance"
+                    },
+                    "dimension": {
+                      "type": "string",
+                      "description": "Dimension"
+                    },
+                    "failSafeFusibleResistor": {
+                      "type": "string",
+                      "description": "Fail Safe Fusible Resistor"
+                    },
+                    "failureRate": {
+                      "type": "string",
+                      "description": "Failure Rate"
+                    },
+                    "features": {
+                      "type": "string",
+                      "description": "Special features or notes"
+                    },
+                    "filterType": {
+                      "type": "string",
+                      "description": "Filter Type"
+                    },
+                    "flameProofSupport": {
+                      "type": "string",
+                      "description": "Flame-Proof Support"
+                    },
+                    "grade": {
+                      "type": "string",
+                      "description": "Grade"
+                    },
+                    "height": {
+                      "type": "string",
+                      "description": "Height"
+                    },
+                    "heightSeatedMax": {
+                      "type": "string",
+                      "description": "Height - Seated (Max)"
+                    },
+                    "heightTolerance": {
+                      "type": "string",
+                      "description": "Height Tolerance"
+                    },
+                    "highPowerRating": {
+                      "type": "string",
+                      "description": "High Power Rating"
+                    },
+                    "leadDiameter": {
+                      "type": "string",
+                      "description": "Lead Diameter"
+                    },
+                    "leadDiameterTolerance": {
+                      "type": "string",
+                      "description": "Lead Diameter Tolerance"
+                    },
+                    "leadLength": {
+                      "type": "string",
+                      "description": "Lead Length"
+                    },
+                    "leadLengthTolerance": {
+                      "type": "string",
+                      "description": "Lead Length Tolerance"
+                    },
+                    "length": {
+                      "type": "string",
+                      "description": "Length"
+                    },
+                    "lengthTolerance": {
+                      "type": "string",
+                      "description": "Length Tolerance"
+                    },
+                    "lengthWithWeld": {
+                      "type": "string",
+                      "description": "Length w/weld"
+                    },
+                    "maximumLeadDiameter": {
+                      "type": "string",
+                      "description": "Maximum Lead Diameter"
+                    },
+                    "maximumLeadLength": {
+                      "type": "string",
+                      "description": "Maximum Lead Length"
+                    },
+                    "maximumOperatingTemperature": {
+                      "type": "string",
+                      "description": "Maximum operating temperature"
+                    },
+                    "maximumProductDepth": {
+                      "type": "string",
+                      "description": "Maximum Product Depth"
+                    },
+                    "maximumProductHeight": {
+                      "type": "string",
+                      "description": "Maximum Product Height"
+                    },
+                    "maximumProductLength": {
+                      "type": "string",
+                      "description": "Maximum Product Length"
+                    },
+                    "maximumStorageTemperature": {
+                      "type": "string",
+                      "description": "Maximum Storage Temperature"
+                    },
+                    "maximumTerminalWidth": {
+                      "type": "string",
+                      "description": "Maximum Terminal Width"
+                    },
+                    "maximumVoltageRating": {
+                      "type": "string",
+                      "description": "Maximum voltage rating"
+                    },
+                    "militaryStandard": {
+                      "type": "string",
+                      "description": "Military Standard"
+                    },
+                    "minimumOperatingTemperature": {
+                      "type": "string",
+                      "description": "Minimum operating temperature"
+                    },
+                    "minimumStorageTemperature": {
+                      "type": "string",
+                      "description": "Minimum Storage Temperature"
+                    },
+                    "mountType": {
+                      "type": "string",
+                      "description": "Mount type"
+                    },
+                    "mountingPackage": {
+                      "type": "string",
+                      "description": "Mounting Package"
+                    },
+                    "negativeResistanceTolerance": {
+                      "type": "string",
+                      "description": "Negative Resistance Tolerance"
+                    },
+                    "numberOfPins": {
+                      "type": "string",
+                      "description": "Number of Pins"
+                    },
+                    "numberOfResistors": {
+                      "type": "string",
+                      "description": "Number of Resistors"
+                    },
+                    "numberOfTerminals": {
+                      "type": "string",
+                      "description": "Number of Terminals"
+                    },
+                    "numberOfTerminations": {
+                      "type": "string",
+                      "description": "Number of Terminations"
+                    },
+                    "operatingTemperatureRange": {
+                      "type": "string",
+                      "description": "Operating temperature range"
+                    },
+                    "packageShape": {
+                      "type": "string",
+                      "description": "Package Shape"
+                    },
+                    "packageType": {
+                      "type": "string",
+                      "description": "Package Type"
+                    },
+                    "polarity": {
+                      "type": "string",
+                      "description": "Polarity"
+                    },
+                    "positiveResistanceTolerance": {
+                      "type": "string",
+                      "description": "Positive Resistance Tolerance"
+                    },
+                    "powerPerElement": {
+                      "type": "string",
+                      "description": "Power Per Element"
+                    },
+                    "powerRating": {
+                      "type": "string",
+                      "description": "Power rating"
+                    },
+                    "powerRatingPerResistor": {
+                      "type": "string",
+                      "description": "Power Rating per Resistor"
+                    },
+                    "primaryPnNumber": {
+                      "type": "string",
+                      "description": "Primary PN number"
+                    },
+                    "pulseWithstand": {
+                      "type": "string",
+                      "description": "Pulse Withstand"
+                    },
+                    "qualification": {
+                      "type": "string",
+                      "description": "Qualification"
+                    },
+                    "quantityOfResistor1": {
+                      "type": "string",
+                      "description": "Quantity of Resistor 1"
+                    },
+                    "quantityOfResistor2": {
+                      "type": "string",
+                      "description": "Quantity of Resistor 2"
+                    },
+                    "quantityOfResistor3": {
+                      "type": "string",
+                      "description": "Quantity of Resistor 3"
+                    },
+                    "quantityOfResistor4": {
+                      "type": "string",
+                      "description": "Quantity of Resistor 4"
+                    },
+                    "quantityOfResistor5": {
+                      "type": "string",
+                      "description": "Quantity of Resistor 5"
+                    },
+                    "ratedCurrent": {
+                      "type": "string",
+                      "description": "Rated Current"
+                    },
+                    "resistanceValue": {
+                      "type": "string",
+                      "description": "Resistance value"
+                    },
+                    "resistanceValue1": {
+                      "type": "string",
+                      "description": "Resistance Value 1"
+                    },
+                    "resistanceValue2": {
+                      "type": "string",
+                      "description": "Resistance Value 2"
+                    },
+                    "resistanceValue3": {
+                      "type": "string",
+                      "description": "Resistance Value 3"
+                    },
+                    "resistanceValue4": {
+                      "type": "string",
+                      "description": "Resistance Value 4"
+                    },
+                    "resistanceValue5": {
+                      "type": "string",
+                      "description": "Resistance Value 5"
+                    },
+                    "resistanceValueXNumberOfResistors": {
+                      "type": "string",
+                      "description": "Resistance Value X Number of Resistors"
+                    },
+                    "resistiveElementMaterial": {
+                      "type": "string",
+                      "description": "Resistive Element Material"
+                    },
+                    "resistorComposition": {
+                      "type": "string",
+                      "description": "Resistor Composition"
+                    },
+                    "resistorMatchingRatio": {
+                      "type": "string",
+                      "description": "Resistor Matching Ratio"
+                    },
+                    "resistorRatioDrift": {
+                      "type": "string",
+                      "description": "Resistor-Ratio-Drift"
+                    },
+                    "seal": {
+                      "type": "string",
+                      "description": "Seal"
+                    },
+                    "seatedPlaneHeight": {
+                      "type": "string",
+                      "description": "Seated Plane Height"
+                    },
+                    "seriesNumber": {
+                      "type": "string",
+                      "description": "Series Number"
+                    },
+                    "technology": {
+                      "type": "string",
+                      "description": "Technology used in the resistor"
+                    },
+                    "temperatureRangeAtDeratedPower": {
+                      "type": "string",
+                      "description": "Temperature Range @ Derated Power"
+                    },
+                    "temperatureCoefficient": {
+                      "type": "string",
+                      "description": "Temperature coefficient"
+                    },
+                    "terminalPitch": {
+                      "type": "string",
+                      "description": "Terminal Pitch"
+                    },
+                    "terminationForming": {
+                      "type": "string",
+                      "description": "Termination Forming"
+                    },
+                    "terminationStyle": {
+                      "type": "string",
+                      "description": "Termination Style"
+                    },
+                    "tolerance": {
+                      "type": "string",
+                      "description": "Tolerance"
+                    },
+                    "tradename": {
+                      "type": "string",
+                      "description": "Tradename"
+                    },
+                    "type": {
+                      "type": "string",
+                      "description": "Type"
+                    },
+                    "weight": {
+                      "type": "string",
+                      "description": "Weight"
+                    }
+                  }
+                }
+              },
+              "summary": {
+                "type": "string",
+                "description": "Detailed summary of the page content"
+              }
+            }
+          }
+        },
+        "documentSummary": {
+          "type": "string",
+          "description": "Detailed summary of the entire document"
+        }
+      }
+    }
+  }
+}
